@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blush:#FFF0F3;--blush2:#FFE4EC;
+  --rose:#F4A7B9;--rose-mid:#E07A94;--rose-dark:#C25B78;
+  --peach:#FFD9C0;--peach2:#FFBFA0;
+  --lav:#EDD9F7;--lav2:#D8B4F8;
+  --gold:#E8A045;
+  --soft:#FFFAF8;--warm:#FFF7F2;
+  --txt:#2D1B24;--txt2:#6B3D52;--txt3:#A06070;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--soft);color:var(--txt);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--rose-mid);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:transform .08s;}
+.cur-r{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(224,122,148,.45);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s,background .3s;mix-blend-mode:multiply;}
+.cur-r.big{width:64px;height:64px;border-color:var(--rose-dark);background:rgba(244,167,185,.07);}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(48px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);}
+.sr.on{opacity:1;transform:translateY(0);}
+.sr-r{opacity:0;transform:translateX(48px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);}
+.sr-r.on{opacity:1;transform:translateX(0);}
+
+/* PETALS */
+.pw{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.pt{position:absolute;opacity:0;animation:pf linear infinite;}
+@keyframes pf{0%{opacity:0;transform:translateY(-60px) rotate(0deg);}8%{opacity:.6;}88%{opacity:.32;}100%{opacity:0;transform:translateY(115vh) rotate(700deg) translateX(90px);}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:600;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;transition:all .4s;}
+.nav.s{background:rgba(255,245,248,.93);backdrop-filter:blur(28px);padding:1rem 3rem;box-shadow:0 1px 0 rgba(194,91,120,.1),0 4px 32px rgba(194,91,120,.06);}
+.n-logo{font-family:'Great Vibes',cursive;font-size:1.9rem;color:var(--rose-dark);}
+.n-links{display:flex;gap:2rem;list-style:none;}
+.n-links a{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--txt2);text-decoration:none;transition:color .3s;}
+.n-links a:hover{color:var(--rose-dark);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#FFF0F8 0%,#FFE8F5 25%,#F5E4FF 55%,#FFE8D8 80%,#FFF0E8 100%);}
+.blob{position:absolute;border-radius:50%;}
+.b1{width:750px;height:750px;background:radial-gradient(circle,rgba(244,167,185,.38),transparent 70%);top:-220px;right:-180px;animation:blb 9s ease-in-out infinite;}
+.b2{width:550px;height:550px;background:radial-gradient(circle,rgba(216,180,248,.3),transparent 70%);bottom:-140px;left:-140px;animation:blb 11s ease-in-out infinite reverse;}
+.b3{width:430px;height:430px;background:radial-gradient(circle,rgba(255,191,160,.26),transparent 70%);bottom:15%;right:8%;animation:blb 13s ease-in-out infinite 1.5s;}
+.b4{width:290px;height:290px;background:radial-gradient(circle,rgba(244,167,185,.18),transparent 70%);top:20%;left:5%;animation:blb 7s ease-in-out infinite 3s;}
+@keyframes blb{0%,100%{transform:scale(1) translate(0,0);}33%{transform:scale(1.1) translate(22px,-16px);}66%{transform:scale(.93) translate(-10px,20px);}}
+.sparkle-dot{position:absolute;border-radius:50%;animation:twk ease-in-out infinite;}
+@keyframes twk{0%,100%{opacity:0;transform:scale(0);}50%{opacity:1;transform:scale(1);}}
+.hc{position:relative;text-align:center;max-width:920px;padding:2rem;z-index:3;}
+.h-crown{font-size:2.8rem;display:block;margin-bottom:1.2rem;animation:crwn 3.5s ease-in-out infinite;}
+@keyframes crwn{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-14px) rotate(6deg);}}
+.h-tag{font-size:.66rem;letter-spacing:.45em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:1.6rem;opacity:0;animation:fup 1s .35s forwards;}
+.h-t{font-family:'Playfair Display',serif;font-size:clamp(3rem,8.5vw,7rem);font-weight:400;line-height:1.02;color:var(--txt);margin-bottom:1.2rem;opacity:0;animation:fup 1.3s .55s forwards;}
+.h-t em{font-style:italic;color:var(--rose-dark);position:relative;}
+.h-t em::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:linear-gradient(to right,var(--rose),var(--peach2));border-radius:2px;}
+.h-sub{font-size:clamp(.95rem,1.5vw,1.15rem);font-weight:300;color:var(--txt2);line-height:1.95;max-width:540px;margin:0 auto 2.5rem;opacity:0;animation:fup 1.3s .8s forwards;}
+.h-btn{display:inline-flex;align-items:center;gap:.75rem;padding:.9rem 2.4rem;background:linear-gradient(135deg,var(--rose-dark),var(--rose-mid));color:white;border-radius:100px;font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;opacity:0;animation:fup 1s 1s forwards;transition:transform .3s,box-shadow .3s;}
+.h-btn:hover{transform:translateY(-4px);box-shadow:0 20px 56px rgba(194,91,120,.45);}
+.h-scroll{margin-top:3rem;opacity:0;animation:fup 1s 1.4s forwards;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--txt3);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;}
+.s-ln{width:1px;height:52px;background:linear-gradient(to bottom,var(--rose-dark),transparent);animation:spls 2.2s ease-in-out infinite;}
+@keyframes spls{0%,100%{transform:scaleY(1);opacity:.5;}50%{transform:scaleY(1.5);opacity:1;}}
+@keyframes fup{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* STRIP */
+.strip{background:linear-gradient(135deg,var(--rose-dark),#B04870 40%,#8B3558 80%,#7A2A4A);padding:3rem clamp(2rem,6vw,6rem);position:relative;overflow:hidden;}
+.strip::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23fff' fill-opacity='.04'/%3E%3C/svg%3E");}
+.s-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;}
+.st{text-align:center;}
+.st-e{font-size:1.4rem;display:block;margin-bottom:.4rem;}
+.st-n{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-style:italic;color:#fff;line-height:1;}
+.st-l{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.5rem;}
+
+/* SHARED */
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,5vw,5rem);}
+.sec{padding:clamp(5rem,9vw,9rem) 0;}
+.lbl{font-size:.63rem;letter-spacing:.38em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:1.3rem;display:flex;align-items:center;gap:1rem;}
+.lbl::before{content:'';width:30px;height:1px;background:linear-gradient(to right,var(--rose),var(--peach2));}
+.ttl{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:400;line-height:1.12;margin-bottom:1.5rem;}
+.ttl em{font-style:italic;color:var(--rose-dark);}
+
+/* AURA */
+.aura-bg{background:linear-gradient(160deg,var(--soft),var(--blush) 45%,#FFF5FB 100%);overflow:hidden;position:relative;}
+.aura-bg::after{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,248,.13),transparent 70%);pointer-events:none;}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.ap{font-size:1.05rem;line-height:2.05;color:var(--txt2);font-weight:300;margin-bottom:1.4rem;}
+.aq{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,1.8vw,1.55rem);font-style:italic;line-height:1.55;border-left:3px solid var(--rose);background:linear-gradient(to right,rgba(255,228,236,.5),transparent);padding:1.4rem 1.5rem 1.4rem 2rem;margin:2rem 0;}
+.tgs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;}
+.tg{padding:.42rem 1.1rem;border-radius:100px;font-size:.73rem;letter-spacing:.07em;cursor:default;transition:all .3s;}
+.tg-r{background:var(--blush2);color:var(--rose-dark);border:1px solid rgba(244,167,185,.45);}
+.tg-r:hover{background:var(--rose-dark);color:#fff;transform:translateY(-2px);}
+.tg-p{background:var(--lav);color:#7040A8;border:1px solid rgba(216,180,248,.45);}
+.tg-p:hover{background:#7040A8;color:#fff;transform:translateY(-2px);}
+.tg-o{background:var(--peach);color:#B86820;border:1px solid rgba(255,191,160,.45);}
+.tg-o:hover{background:#B86820;color:#fff;transform:translateY(-2px);}
+
+/* CIRCLE VISUAL */
+.cv{display:flex;align-items:center;justify-content:center;}
+.co{position:relative;width:430px;height:430px;display:flex;align-items:center;justify-content:center;}
+.cc{width:320px;height:320px;border-radius:50%;background:linear-gradient(135deg,var(--blush2),var(--lav) 50%,var(--peach));display:flex;align-items:center;justify-content:center;box-shadow:0 48px 96px rgba(194,91,120,.18),inset 0 0 0 1px rgba(255,255,255,.9);z-index:1;}
+.cw{font-family:'Great Vibes',cursive;font-size:2.8rem;color:rgba(194,91,120,.7);}
+.o1{position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(244,167,185,.35);animation:sp 20s linear infinite;}
+.o2{position:absolute;inset:-50px;border-radius:50%;border:1.5px dashed rgba(216,180,248,.28);animation:sp 30s linear infinite reverse;}
+.o3{position:absolute;inset:-82px;border-radius:50%;border:1px solid rgba(255,191,160,.2);animation:sp 44s linear infinite;}
+@keyframes sp{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.od{position:absolute;width:9px;height:9px;border-radius:50%;top:-4.5px;left:50%;transform:translateX(-50%);box-shadow:0 0 14px currentColor;}
+.fe{position:absolute;font-size:1.9rem;animation:fl ease-in-out infinite;z-index:2;}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-13px) rotate(6deg);}}
+
+/* ANCHOR */
+.anc-bg{background:linear-gradient(140deg,#250810,#1A0510 35%,#2A1020 70%,#1E0A18);position:relative;overflow:hidden;}
+.anc-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 25% 60%,rgba(244,167,185,.07),transparent 65%),radial-gradient(ellipse 50% 70% at 80% 20%,rgba(216,180,248,.05),transparent 60%);pointer-events:none;}
+.ai{position:relative;max-width:1100px;margin:0 auto;padding:0 clamp(1.5rem,5vw,5rem);}
+.ai .ttl{color:#FFF0F6;}
+.anc-p{font-size:1rem;line-height:2.05;color:rgba(255,228,236,.48);font-weight:300;max-width:640px;margin-bottom:3.5rem;}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:2px;border:1px solid rgba(255,228,236,.05);}
+.vi{padding:2.5rem;border:1px solid rgba(255,228,236,.04);transition:all .45s;cursor:default;position:relative;overflow:hidden;}
+.vi::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(244,167,185,.07),transparent);opacity:0;transition:opacity .4s;}
+.vi:hover{border-color:rgba(244,167,185,.18);}
+.vi:hover::before{opacity:1;}
+.vi-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-style:italic;color:rgba(244,167,185,.14);line-height:1;margin-bottom:.8rem;}
+.vi-i{font-size:1.5rem;display:block;margin-bottom:.75rem;}
+.vi-t{font-family:'Playfair Display',serif;font-size:1.28rem;font-style:italic;color:#FFD6E8;margin-bottom:.7rem;}
+.vi-b{font-size:.875rem;line-height:1.9;color:rgba(255,228,236,.43);font-weight:300;}
+.aq-b{margin-top:4rem;padding:3.5rem;background:linear-gradient(135deg,rgba(244,167,185,.07),rgba(216,180,248,.04));border:1px solid rgba(244,167,185,.14);text-align:center;}
+.aq-t{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2.2rem);font-style:italic;color:#FFE8F4;line-height:1.5;max-width:700px;margin:0 auto 1rem;}
+.aq-a{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(244,167,185,.55);}
+
+/* REASONS */
+.rsn-bg{background:linear-gradient(160deg,var(--warm),var(--blush) 35%,#F8EEFF 65%,var(--peach) 100%);position:relative;overflow:hidden;}
+.rsn-bg::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(to right,var(--rose),var(--lav2),var(--peach2),var(--rose));}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.5rem;margin-top:3rem;}
+.rc{padding:2.5rem;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid rgba(244,167,185,.14);border-radius:6px;transition:all .4s;cursor:default;position:relative;overflow:hidden;}
+.rc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--rose-dark),var(--lav2),var(--peach2));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1);}
+.rc:hover{transform:translateY(-7px);box-shadow:0 28px 72px rgba(194,91,120,.13);border-color:rgba(244,167,185,.28);}
+.rc:hover::after{transform:scaleX(1);}
+.rc-n{font-family:'Playfair Display',serif;font-size:4.5rem;font-style:italic;color:rgba(244,167,185,.18);position:absolute;top:1.2rem;right:1.5rem;line-height:1;}
+.rc-i{font-size:2.2rem;margin-bottom:1rem;display:block;}
+.rc-t{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:500;color:var(--txt);margin-bottom:.7rem;}
+.rc-b{font-size:.875rem;line-height:1.88;color:var(--txt2);font-weight:300;}
+
+/* GALLERY */
+.gal-bg{background:linear-gradient(180deg,var(--soft),var(--blush));}
+.gi{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,5vw,5rem);}
+.mn{columns:3;column-gap:1.4rem;margin-top:3rem;}
+.gc{break-inside:avoid;margin-bottom:1.4rem;position:relative;overflow:hidden;cursor:pointer;border-radius:4px;}
+.gp{width:100%;display:flex;align-items:center;justify-content:center;transition:transform .65s cubic-bezier(.16,1,.3,1);}
+.gc:hover .gp{transform:scale(1.07);}
+.go{position:absolute;inset:0;background:linear-gradient(to top,rgba(45,8,36,.96),rgba(45,8,36,.42) 55%,transparent);opacity:0;transition:opacity .42s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem;}
+.gc:hover .go{opacity:1;}
+.g-tr{font-family:'Playfair Display',serif;font-size:1.75rem;font-style:italic;color:var(--rose);margin-bottom:.3rem;transform:translateY(10px);transition:transform .42s .06s;}
+.gc:hover .g-tr{transform:translateY(0);}
+.g-ds{font-size:.8rem;color:rgba(255,220,232,.7);line-height:1.72;transform:translateY(10px);transition:transform .42s .12s;}
+.gc:hover .g-ds{transform:translateY(0);}
+.g-ht{position:absolute;top:.9rem;right:.9rem;font-size:1.25rem;opacity:0;transition:opacity .3s .18s;filter:drop-shadow(0 2px 8px rgba(244,167,185,.6));}
+.gc:hover .g-ht{opacity:1;}
+
+/* MEMORIES */
+.mem-bg{background:linear-gradient(155deg,var(--blush2),var(--warm) 40%,var(--lav) 80%,var(--peach));}
+.mem-in{max-width:980px;margin:0 auto;padding:0 clamp(1.5rem,5vw,5rem);}
+.mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem;margin-top:3rem;}
+.mc{padding:2rem;background:white;border:1.5px solid rgba(244,167,185,.18);cursor:pointer;border-radius:4px;position:relative;overflow:hidden;transition:background .5s ease,border-color .4s ease,box-shadow .4s ease,transform .4s ease;}
+.mc:not(.open):hover{transform:translateY(-5px);box-shadow:0 20px 56px rgba(194,91,120,.14);border-color:var(--rose);}
+.mc.open{background:linear-gradient(150deg,#380D24,#260815 50%,#3A1228) !important;border-color:rgba(244,167,185,.2) !important;box-shadow:0 24px 72px rgba(194,91,120,.22) !important;transform:translateY(-3px) !important;opacity:1 !important;}
+.mc.open::after{content:'';position:absolute;inset:-1px;border-radius:4px;border:1.5px solid rgba(244,167,185,.22);animation:gr 3s ease-in-out infinite;pointer-events:none;}
+@keyframes gr{0%,100%{opacity:.35;}50%{opacity:1;}}
+.mc-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem;background:var(--blush2);transition:background .4s;}
+.mc.open .mc-icon{background:rgba(244,167,185,.14);}
+.mc-pr{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--txt3);margin-bottom:.3rem;transition:color .4s;}
+.mc.open .mc-pr{color:rgba(255,210,228,.38);}
+.mc-tt{font-family:'Playfair Display',serif;font-size:1.18rem;font-style:italic;color:var(--txt);transition:color .4s;line-height:1.3;}
+.mc.open .mc-tt{color:#FFE4F0;}
+.mc-bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1);margin-top:0;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1),margin .5s;}
+.mc.open .mc-bd{grid-template-rows:1fr;margin-top:1.1rem;}
+.mc-bd-inner{overflow:hidden;font-size:.888rem;line-height:1.9;color:rgba(255,220,235,.68);font-weight:300;opacity:0;transition:opacity .5s .2s;}
+.mc.open .mc-bd-inner{opacity:1;}
+.mc-hint{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-mid);margin-top:.8rem;opacity:0;transition:opacity .3s;}
+.mc:not(.open):hover .mc-hint{opacity:1;}
+.mc.open .mc-hint{display:none;}
+.mc-badge{position:absolute;top:1rem;right:1rem;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,167,185,.48);opacity:0;transition:opacity .5s .3s;}
+.mc.open .mc-badge{opacity:1;}
+
+/* LOVE LETTER */
+.lt-bg{background:linear-gradient(140deg,#250810,#1A0510 30%,#30122A 65%,#1E0A18);position:relative;overflow:hidden;}
+.lt-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 50% 105%,rgba(244,167,185,.09),transparent 60%);}
+.lt-in{max-width:800px;margin:0 auto;padding:0 2rem;text-align:center;position:relative;}
+.lt-hrt{font-size:3.2rem;display:block;margin-bottom:1.5rem;animation:hbt 2.2s ease-in-out infinite;}
+@keyframes hbt{0%,100%{transform:scale(1);}14%{transform:scale(1.18);}28%{transform:scale(1);}}
+.lt-or{font-family:'Playfair Display',serif;font-size:1.2rem;color:rgba(244,167,185,.28);letter-spacing:.9em;margin-bottom:2.2rem;}
+.lt-tt{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,3.1rem);font-weight:400;font-style:italic;color:#FFF0F6;line-height:1.28;margin-bottom:2.2rem;}
+.lt-bd{font-size:1rem;font-weight:300;line-height:2.15;color:rgba(255,220,235,.52);margin-bottom:3rem;}
+.lt-bd b{color:rgba(255,220,235,.9);font-weight:400;}
+.lt-dv{width:90px;height:1px;background:linear-gradient(to right,transparent,var(--rose),transparent);margin:0 auto 2.8rem;}
+.lt-sg{font-family:'Great Vibes',cursive;font-size:clamp(3.8rem,7vw,6.2rem);color:var(--rose);display:block;margin-bottom:1rem;text-shadow:0 0 50px rgba(244,167,185,.28);}
+.lt-dt{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,220,235,.2);}
+.lt-hs{display:flex;justify-content:center;gap:1.2rem;margin-top:3rem;font-size:1.5rem;}
+.lt-hs span{animation:hbt 2.2s ease-in-out infinite;}
+.lt-hs span:nth-child(2){animation-delay:.35s;}
+.lt-hs span:nth-child(3){animation-delay:.7s;}
+
+/* EASTER EGG */
+.egg{position:fixed;bottom:2.2rem;right:2.2rem;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--rose-dark),var(--rose-mid));display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:700;border:none;font-size:1.25rem;box-shadow:0 8px 28px rgba(194,91,120,.35);transition:all .35s;}
+.egg:hover{transform:scale(1.18) rotate(18deg);box-shadow:0 14px 42px rgba(194,91,120,.55);}
+.cf{position:fixed;top:-10px;animation:cfl 3.8s cubic-bezier(.25,.46,.45,.94) forwards;pointer-events:none;z-index:9100;}
+@keyframes cfl{0%{transform:translateY(0) rotate(0deg) scale(1);opacity:1;}80%{opacity:1;}100%{transform:translateY(108vh) rotate(860deg) translateX(70px) scale(.4);opacity:0;}}
+.tst{position:fixed;bottom:6.5rem;right:2.2rem;background:linear-gradient(135deg,var(--rose-dark),#8B3558);color:white;padding:.85rem 1.6rem;border-radius:100px;font-size:.78rem;letter-spacing:.04em;z-index:700;transform:translateY(16px);opacity:0;transition:all .42s;pointer-events:none;white-space:nowrap;}
+.tst.on{transform:translateY(0);opacity:1;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .ag{grid-template-columns:1fr;gap:3rem;}
+  .co{width:320px;height:320px;}
+  .cc{width:240px;height:240px;}
+  .s-in{grid-template-columns:repeat(2,1fr);}
+  .mn{columns:2;}
+}
+@media(max-width:580px){
+  .n-links{display:none;}
+  .mn{columns:1;}
+  .s-in{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="cur-r"></div>
+
+<!-- PETALS -->
+<div class="pw" id="petals"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <span class="n-logo">For You 💕</span>
+  <ul class="n-links">
+    <li><a href="#aura">Your Glow</a></li>
+    <li><a href="#anchor">You Were There</a></li>
+    <li><a href="#reasons">Why You</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#memories">Letters</a></li>
+    <li><a href="#letter">Final Note</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div id="sparkles-wrap" style="position:absolute;inset:0;pointer-events:none;"></div>
+  <div class="hc">
+    <span class="h-crown">👑</span>
+    <p class="h-tag">A tribute · a celebration · for you</p>
+    <h1 class="h-t">You are<br/><em>everything.</em></h1>
+    <p class="h-sub">You are beautiful, you are confident, you are the person who showed up when everything fell apart. This is for you — every bit of it.</p>
+    <button class="h-btn" onclick="document.getElementById('aura').scrollIntoView({behavior:'smooth'})">✦ &nbsp; Read This</button>
+    <div class="h-scroll"><div class="s-ln"></div><span>Scroll</span></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="s-in">
+    <div class="st sr"><span class="st-e">🌸</span><div class="st-n">∞</div><div class="st-l">Ways you are beautiful</div></div>
+    <div class="st sr" style="transition-delay:.1s"><span class="st-e">💫</span><div class="st-n">Always</div><div class="st-l">Confident &amp; glowing</div></div>
+    <div class="st sr" style="transition-delay:.2s"><span class="st-e">💕</span><div class="st-n">Every time</div><div class="st-l">There when it mattered</div></div>
+    <div class="st sr" style="transition-delay:.3s"><span class="st-e">✨</span><div class="st-n">1 of 1</div><div class="st-l">Completely irreplaceable</div></div>
+  </div>
+</div>
+
+<!-- AURA -->
+<section class="sec aura-bg" id="aura">
+  <div class="wrap ag">
+    <div>
+      <p class="lbl sr">Your Radiance</p>
+      <h2 class="ttl sr" style="transition-delay:.1s">You walk in<br/><em>and the room shifts.</em></h2>
+      <p class="ap sr" style="transition-delay:.2s">It is not just that you are beautiful — though you are, completely and without question. It is the way your presence changes the energy of a space. You walk in and something settles. Something warms. People notice you without being able to explain why. You don't try to do this. You just do it.</p>
+      <blockquote class="aq sr" style="transition-delay:.3s">"You don't walk into a room. You arrive — and without meaning to, you become the best thing in it."</blockquote>
+      <p class="ap sr" style="transition-delay:.36s">Your confidence isn't loud. It doesn't need to be. It lives in the way you speak, the way you hold yourself, the way you don't shrink for anyone. You know who you are — and that is one of the most beautiful things about you.</p>
+      <div class="tgs sr" style="transition-delay:.42s">
+        <span class="tg tg-r">Luminous</span>
+        <span class="tg tg-p">Effortlessly beautiful</span>
+        <span class="tg tg-r">Authentically you</span>
+        <span class="tg tg-o">Quietly powerful</span>
+        <span class="tg tg-p">Magnetic</span>
+        <span class="tg tg-r">Endlessly kind</span>
+        <span class="tg tg-o">Unshakeably confident</span>
+        <span class="tg tg-p">Once in a lifetime</span>
+      </div>
+    </div>
+    <div class="cv sr-r" style="transition-delay:.25s">
+      <div class="co">
+        <div class="o1"><div class="od" style="background:var(--rose);color:var(--rose);"></div></div>
+        <div class="o2"><div class="od" style="background:var(--lav2);color:var(--lav2);"></div></div>
+        <div class="o3"><div class="od" style="background:var(--peach2);color:var(--peach2);"></div></div>
+        <div class="cc"><span class="cw">You</span></div>
+        <div class="fe" style="top:5%;left:12%;animation-duration:3.2s;animation-delay:0s;">🌸</div>
+        <div class="fe" style="top:8%;right:7%;animation-duration:4.2s;animation-delay:1.1s;">✨</div>
+        <div class="fe" style="bottom:7%;left:6%;animation-duration:5s;animation-delay:2s;">💫</div>
+        <div class="fe" style="bottom:10%;right:6%;animation-duration:3.8s;animation-delay:.6s;">🌷</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANCHOR -->
+<section class="sec anc-bg" id="anchor">
+  <div class="ai">
+    <p class="lbl sr" style="color:var(--rose);">You Were There</p>
+    <h2 class="ttl sr" style="transition-delay:.1s;color:#FFF0F6;">Every breakdown.<br/><em>Every single one.</em></h2>
+    <p class="anc-p sr" style="transition-delay:.2s">You didn't just show up for the good days. You showed up for the ones I'm not proud of — the ugly crying, the spiralling, the 'I don't know if I'm okay' days. You showed up and you stayed. And you have no idea what that means.</p>
+    <div class="vg">
+      <div class="vi sr" style="transition-delay:.3s"><span class="vi-i">🌙</span><div class="vi-n">01</div><div class="vi-t">You Answered Every Time</div><p class="vi-b">Every breakdown, every 3am spiral, every 'I don't know what I'm feeling' message — you were there. Not once did you make me feel like too much. You just stayed.</p></div>
+      <div class="vi sr" style="transition-delay:.38s"><span class="vi-i">🌸</span><div class="vi-n">02</div><div class="vi-t">You Knew Before I Said It</div><p class="vi-b">You have this way of reading me like a book I never gave you. Before I'd even finished typing you already knew. That kind of attention is the rarest thing anyone can give.</p></div>
+      <div class="vi sr" style="transition-delay:.46s"><span class="vi-i">💬</span><div class="vi-n">03</div><div class="vi-t">You Never Let Me Spiral Alone</div><p class="vi-b">When the thoughts got loud and the world felt like it was closing in, your messages were a hand reaching through the screen. You made the noise quieter just by being there.</p></div>
+      <div class="vi sr" style="transition-delay:.54s"><span class="vi-i">✨</span><div class="vi-n">04</div><div class="vi-t">You Believed in Me First</div><p class="vi-b">Before I believed in myself, you were already certain about me. You held my confidence for me on the days I lost it completely. I borrowed your belief until I could find my own.</p></div>
+      <div class="vi sr" style="transition-delay:.62s"><span class="vi-i">💕</span><div class="vi-n">05</div><div class="vi-t">You Celebrate Me Like No One Else</div><p class="vi-b">When something good happened, I wanted to tell you first. Because nobody celebrates me quite the way you do — full, loud, genuine, with zero jealousy and all joy.</p></div>
+      <div class="vi sr" style="transition-delay:.7s"><span class="vi-i">🕊️</span><div class="vi-n">06</div><div class="vi-t">You Made the Hard Days Softer</div><p class="vi-b">I don't know how you do it. You say the exact right thing at the exact right time. You never minimise, never rush me. You just make hard days feel survivable.</p></div>
+    </div>
+    <div class="aq-b sr" style="transition-delay:.78s">
+      <p class="aq-t">"You didn't fix me. You just stayed until I could fix myself. That was the only thing I needed."</p>
+      <span class="aq-a">— me, meaning every word</span>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="sec rsn-bg" id="reasons">
+  <div class="wrap">
+    <p class="lbl sr">Why You</p>
+    <h2 class="ttl sr" style="transition-delay:.1s">Six reasons you are<br/><em>impossible to forget.</em></h2>
+    <p class="sr" style="color:var(--txt2);font-weight:300;line-height:1.85;font-size:.95rem;transition-delay:.2s">The short list. The real one has no end.</p>
+    <div class="rg">
+      <div class="rc sr" style="transition-delay:.3s"><span class="rc-n">01</span><span class="rc-i">🌟</span><div class="rc-t">Your beauty is impossible to ignore</div><p class="rc-b">It's not just how you look — it's how you carry it. Effortlessly, warmly, without making anyone around you feel smaller. That is a rare kind of beautiful.</p></div>
+      <div class="rc sr" style="transition-delay:.38s"><span class="rc-n">02</span><span class="rc-i">💫</span><div class="rc-t">Your confidence moves people</div><p class="rc-b">You walk into situations that would make others shrink and you just... don't shrink. You take up the space you deserve and somehow make everyone around you feel like they can too.</p></div>
+      <div class="rc sr" style="transition-delay:.46s"><span class="rc-n">03</span><span class="rc-i">🎯</span><div class="rc-t">You tell the truth with kindness</div><p class="rc-b">You won't just tell me what I want to hear. You give me the honest version, wrapped in so much warmth that it still lands like a hug. That is the rarest kind of friendship.</p></div>
+      <div class="rc sr" style="transition-delay:.54s"><span class="rc-n">04</span><span class="rc-i">🌸</span><div class="rc-t">You remember everything that matters</div><p class="rc-b">The thing I was nervous about three weeks ago. How I like things. What makes me spiral. You hold all of it without being asked, because you actually, genuinely care.</p></div>
+      <div class="rc sr" style="transition-delay:.62s"><span class="rc-n">05</span><span class="rc-i">🦋</span><div class="rc-t">You kept showing up</div><p class="rc-b">Not just once. Not just when it was easy. On the hard days, the boring days, the days when I had nothing interesting to say — you were still there. That consistency is everything.</p></div>
+      <div class="rc sr" style="transition-delay:.7s"><span class="rc-n">06</span><span class="rc-i">💎</span><div class="rc-t">You are completely one of a kind</div><p class="rc-b">There is no one like you. Not in the way you love, the way you laugh, the way you make people feel seen. You are a once-in-a-lifetime kind of person. I hope you know that.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gal-bg" id="gallery">
+  <div class="gi">
+    <p class="lbl sr">Who You Are</p>
+    <h2 class="ttl sr" style="transition-delay:.1s">The things about you<br/><em>that I love most.</em></h2>
+    <p class="sr" style="color:var(--txt2);font-weight:300;font-size:.88rem;transition-delay:.2s">Hover each card to reveal. ✦ Add your photos to replace the placeholders.</p>
+    <div class="mn">
+      <div class="gc sr" style="transition-delay:.3s"><div class="gp" style="height:228px;background:linear-gradient(135deg,#3D1525,#5A2038);"><span style="font-size:3.5rem;opacity:.06">✦</span></div><div class="go"><div class="g-tr">Beautiful</div><div class="g-ds">And not just the way people use that word lightly. Truly, deeply, stop-and-notice beautiful.</div></div><div class="g-ht">💗</div></div>
+      <div class="gc sr" style="transition-delay:.37s"><div class="gp" style="height:295px;background:linear-gradient(135deg,#2A1535,#3D2050);"><span style="font-size:3.5rem;opacity:.06">✦</span></div><div class="go"><div class="g-tr">Confident</div><div class="g-ds">You walk through the world like you belong in every room — because you do.</div></div><div class="g-ht">💗</div></div>
+      <div class="gc sr" style="transition-delay:.44s"><div class="gp" style="height:205px;background:linear-gradient(135deg,#3A1020,#5C2040);"><span style="font-size:3.5rem;opacity:.06">✦</span></div><div class="go"><div class="g-tr">Kind</div><div class="g-ds">Not the passive kind. The active, intentional, shows-up-for-people kind of kind.</div></div><div class="g-ht">💗</div></div>
+      <div class="gc sr" style="transition-delay:.51s"><div class="gp" style="height:268px;background:linear-gradient(135deg,#1A1530,#2D2050);"><span style="font-size:3.5rem;opacity:.06">✦</span></div><div class="go"><div class="g-tr">Strong</div><div class="g-ds">You've been through things. And you're still here, still warm, still you. That takes everything.</div></div><div class="g-ht">💗</div></div>
+      <div class="gc sr" style="transition-delay:.58s"><div class="gp" style="height:240px;background:linear-gradient(135deg,#35200A,#5A3A18);"><span style="font-size:3.5rem;opacity:.06">✦</span></div><div class="go"><div class="g-tr">Radiant</div><div class="g-ds">Your energy shifts a room without you even trying. People feel it.</div></div><div class="g-ht">💗</div></div>
+      <div class="gc sr" style="transition-delay:.65s"><div class="gp" style="height:198px;background:linear-gradient(135deg,#201530,#3A2550);"><span style="font-size:3.5rem;opacity:.06">✦</span></div><div class="go"><div class="g-tr">Real</div><div class="g-ds">No performance, no filter. What you give people is genuinely, entirely you.</div></div><div class="g-ht">💗</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="sec mem-bg" id="memories">
+  <div class="mem-in">
+    <p class="lbl sr">Letters I Never Sent</p>
+    <h2 class="ttl sr" style="transition-delay:.1s">Things I want you<br/><em>to know about yourself.</em></h2>
+    <p class="sr" style="color:var(--txt2);font-weight:300;line-height:1.85;font-size:.95rem;transition-delay:.2s">Tap each card to open it. 💌 Once opened, it stays — just like a real letter.</p>
+    <div class="mem-grid" id="mem-grid">
+      <div class="mc sr" style="transition-delay:.3s" data-index="0">
+        <div class="mc-icon">💌</div><div class="mc-pr">Something I want you to know</div><div class="mc-tt">You Are Genuinely Beautiful</div>
+        <div class="mc-bd"><div class="mc-bd-inner">Not in the way people say it to fill silence. I mean it as a full sentence, a complete thought — you are beautiful. The way you look, yes. But more than that: the way you exist. The way you move through the world. The way your face looks when you're laughing at something that caught you off guard. All of it. Beautiful.</div></div>
+        <div class="mc-badge">✦ opened</div><div class="mc-hint">Tap to open 💌</div>
+      </div>
+      <div class="mc sr" style="transition-delay:.38s" data-index="1">
+        <div class="mc-icon">🌙</div><div class="mc-pr">What I think about</div><div class="mc-tt">Your Confidence is Everything</div>
+        <div class="mc-bd"><div class="mc-bd-inner">There's something about the way you carry yourself that I genuinely admire. You're not performing confidence — you have it, quietly and completely. You know who you are. And watching you be unapologetically yourself on the days when that's hard? It makes me want to be braver too.</div></div>
+        <div class="mc-badge">✦ opened</div><div class="mc-hint">Tap to open 💌</div>
+      </div>
+      <div class="mc sr" style="transition-delay:.46s" data-index="2">
+        <div class="mc-icon">✨</div><div class="mc-pr">What I need you to hear</div><div class="mc-tt">You Held Me Together</div>
+        <div class="mc-bd"><div class="mc-bd-inner">There were days when I was completely falling apart. And you were there — calm, steady, present. You didn't try to fix everything. You just stayed. You let me feel what I was feeling without making me rush through it. I don't know if you know how much that saved me. But it did.</div></div>
+        <div class="mc-badge">✦ opened</div><div class="mc-hint">Tap to open 💌</div>
+      </div>
+      <div class="mc sr" style="transition-delay:.54s" data-index="3">
+        <div class="mc-icon">🎀</div><div class="mc-pr">A truth I carry</div><div class="mc-tt">I Brag About You</div>
+        <div class="mc-bd"><div class="mc-bd-inner">When people ask if I have good friends, I think of you first. I tell them about you — how funny you are, how sharp, how genuinely kind. I tell them you're the kind of person who makes you feel less alone just by existing. They always say I'm lucky. I know.</div></div>
+        <div class="mc-badge">✦ opened</div><div class="mc-hint">Tap to open 💌</div>
+      </div>
+      <div class="mc sr" style="transition-delay:.62s" data-index="4">
+        <div class="mc-icon">🌸</div><div class="mc-pr">What I see in you</div><div class="mc-tt">You Don't See Yourself Clearly</div>
+        <div class="mc-bd"><div class="mc-bd-inner">You see your flaws in high definition and your strengths in blur. But from where I'm standing? You are extraordinary. The way you love people, the way you show up, the way you handle the hard things — it's not ordinary. It never was. I wish you could see yourself the way I do, just for one day.</div></div>
+        <div class="mc-badge">✦ opened</div><div class="mc-hint">Tap to open 💌</div>
+      </div>
+      <div class="mc sr" style="transition-delay:.7s" data-index="5">
+        <div class="mc-icon">💕</div><div class="mc-pr">My honest truth</div><div class="mc-tt">Thank You for Choosing Me</div>
+        <div class="mc-bd"><div class="mc-bd-inner">You didn't have to be this good to me. You chose to be. Every reply, every check-in, every 'are you okay?' sent at 2am — you chose that. And I want you to know that I do not take it lightly. Not even a little. You are one of the best things in my life and I mean that with everything I have.</div></div>
+        <div class="mc-badge">✦ opened</div><div class="mc-hint">Tap to open 💌</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="sec lt-bg" id="letter">
+  <div class="lt-in">
+    <span class="lt-hrt">💕</span>
+    <div class="lt-or sr">· · ·</div>
+    <h2 class="lt-tt sr" style="transition-delay:.1s">You are more beautiful<br/>than you believe.<br/>More loved than you know.</h2>
+    <p class="lt-bd sr" style="transition-delay:.25s">
+      I want you to read this and actually let it in.<br/><br/>
+      <b>You are genuinely, completely, stop-and-stare beautiful.</b> Not in a polite way. In the real way. In the way that I notice and think about and want you to know.<br/><br/>
+      And your confidence — the quiet, certain way you carry yourself — is one of the most admirable things about you. You know who you are. Even on the days you forget, you find your way back. Every time.<br/><br/>
+      <b>And you were there for me.</b> When I was at my lowest, most embarrassing, least put-together self — you were there. You didn't flinch. You didn't leave. You just loved me through it.<br/><br/>
+      I don't know if I'll ever be able to fully explain what that meant. But I hope this comes close.
+    </p>
+    <div class="lt-dv sr" style="transition-delay:.38s"></div>
+    <span class="lt-sg sr" style="transition-delay:.44s">Always yours</span>
+    <div class="lt-dt sr" style="transition-delay:.52s">With love · always · for every version of you</div>
+    <div class="lt-hs sr" style="transition-delay:.6s"><span>🌸</span><span>💕</span><span>✨</span></div>
+  </div>
+</section>
+
+<!-- EASTER EGG -->
+<button class="egg" id="egg-btn" title="You deserve all the confetti ✨">✨</button>
+<div class="tst" id="toast">You deserve all the confetti in the world 🎊</div>
+
+<script>
+// ── CURSOR
+const cur = document.getElementById('cur');
+const curR = document.getElementById('cur-r');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  curR.style.left = e.clientX + 'px';
+  curR.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .mc, .gc, .rc').forEach(el => {
+  el.addEventListener('mouseenter', () => curR.classList.add('big'));
+  el.addEventListener('mouseleave', () => curR.classList.remove('big'));
+});
+
+// ── NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('s', window.scrollY > 60);
+});
+
+// ── PETALS
+(function(){
+  const wrap = document.getElementById('petals');
+  const colors = ['#FFB3C6','#FFCBA4','#E8C7FF','#FFD6E7','#FFC2D4','#F9C7FF','#FFD4E8'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'pt';
+    const w = Math.random()*15+8;
+    const h = Math.random()*15+8;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${w}px; height:${h}px;
+      background:${colors[i%colors.length]};
+      animation-duration:${Math.random()*9+12}s;
+      animation-delay:${Math.random()*20}s;
+      border-radius:${Math.random()*50}% ${Math.random()*50+20}% ${Math.random()*50}% ${Math.random()*50+20}%;
+    `;
+    wrap.appendChild(p);
+  }
+})();
+
+// ── HERO SPARKLES
+(function(){
+  const wrap = document.getElementById('sparkles-wrap');
+  const colors = ['#F4A7B9','#D8B4F8','#FFD9C0','#E8A045'];
+  for(let i=0;i<22;i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle-dot';
+    s.style.cssText = `
+      position:absolute;
+      left:${5+Math.random()*90}%;
+      top:${5+Math.random()*90}%;
+      width:5px; height:5px;
+      background:${colors[i%4]};
+      animation-duration:${Math.random()*3+2}s;
+      animation-delay:${Math.random()*6}s;
+    `;
+    wrap.appendChild(s);
+  }
+})();
+
+// ── SCROLL REVEAL
+(function(){
+  const els = document.querySelectorAll('.sr, .sr-r');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -55px 0px' });
+  els.forEach(el => obs.observe(el));
+})();
+
+// ── MEMORY CARDS — open permanently, never close
+(function(){
+  const cards = document.querySelectorAll('.mc');
+  cards.forEach(card => {
+    card.addEventListener('click', function(){
+      // Only open — never toggle closed
+      this.classList.add('open');
+      // Force opacity to 1 permanently so scroll-reveal can't hide it
+      this.style.opacity = '1';
+      this.style.transform = 'translateY(-3px)';
+    });
+  });
+})();
+
+// ── EASTER EGG CONFETTI
+(function(){
+  const btn = document.getElementById('egg-btn');
+  const toast = document.getElementById('toast');
+  const colors = ['#F4A7B9','#D8B4F8','#FFD9C0','#E8A045','#FFE4EC','#C4A0D0','#FFBFA0','#FFB3C6'];
+  let timer;
+
+  btn.addEventListener('click', () => {
+    // Clear existing confetti
+    document.querySelectorAll('.cf').forEach(c => c.remove());
+    clearTimeout(timer);
+
+    // Create confetti pieces
+    for(let i=0;i<100;i++){
+      const p = document.createElement('div');
+      p.className = 'cf';
+      const size = Math.random()*8+4;
+      p.style.cssText = `
+        left:${Math.random()*100}vw;
+        width:${size}px; height:${size}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        animation-delay:${Math.random()}s;
+        border-radius:${Math.random()>.5?'50%':'2px'};
+      `;
+      document.body.appendChild(p);
+    }
+
+    // Show toast
+    toast.classList.add('on');
+
+    // Cleanup
+    timer = setTimeout(() => {
+      document.querySelectorAll('.cf').forEach(c => c.remove());
+      toast.classList.remove('on');
+    }, 5500);
+  });
+})();
+</script>
+</body>
+</html>
